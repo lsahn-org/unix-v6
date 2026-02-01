@@ -1,0 +1,260 @@
+[1;33mChecking for i686-elf-gcc...[0m
+[0;32m✓ i686-elf-gcc detected in PATH (i686-elf-gcc (GCC) 12.2.0)[0m
+AS  x86.S
+CC  main.c
+main.c: In function 'estabur':
+main.c:768:30: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+  768 |     if (nt + nd + ns + USIZE > maxmem) {
+      |                              ^
+main.c: At top level:
+main.c:447:16: warning: 'p1_stack' defined but not used [-Wunused-variable]
+  447 | static uint8_t p1_stack[4096];
+      |                ^~~~~~~~
+main.c:446:20: warning: 'p1_u' defined but not used [-Wunused-variable]
+  446 | static struct user p1_u;
+      |                    ^~~~
+CC  shell.c
+shell.c:49:12: warning: 'strlen' defined but not used [-Wunused-function]
+   49 | static int strlen(const char *s) {
+      |            ^~~~~~
+CC  slp.c
+slp.c: In function 'swtch':
+slp.c:278:28: warning: implicit declaration of function 'savu_switch' [-Wimplicit-function-declaration]
+  278 |                 int sret = savu_switch(u.u_rsav, old_dest, new_src,
+      |                            ^~~~~~~~~~~
+slp.c: In function 'sched':
+slp.c:340:1: warning: label 'sloop' defined but not used [-Wunused-label]
+  340 | sloop:
+      | ^~~~~
+slp.c:332:9: warning: unused variable 'a' [-Wunused-variable]
+  332 |     int a;
+      |         ^
+slp.c: In function 'expand':
+slp.c:390:17: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+  390 |     if (newsize <= p->p_size) {
+      |                 ^~
+slp.c:411:9: warning: implicit declaration of function 'copyseg' [-Wimplicit-function-declaration]
+  411 |         copyseg(a2++, a1++);
+      |         ^~~~~~~
+CC  trap.c
+CC  sysent.c
+CC  bio.c
+bio.c: In function 'clrbuf':
+bio.c:340:19: warning: comparison of integer expressions of different signedness: 'int' and 'long unsigned int' [-Wsign-compare]
+  340 |     for (i = 0; i < BSIZE / sizeof(uint32_t); i++) {
+      |                   ^
+CC  alloc.c
+CC  iget.c
+iget.c: In function 'bmap':
+iget.c:428:12: warning: comparison of integer expressions of different signedness: 'daddr_t' {aka 'int'} and 'long unsigned int' [-Wsign-compare]
+  428 |     if (bn < NINDIR * 7) {
+      |            ^
+CC  nami.c
+CC  fio.c
+CC  rdwri.c
+rdwri.c: In function 'iomove':
+rdwri.c:268:17: warning: implicit declaration of function 'cpass' [-Wimplicit-function-declaration]
+  268 |             t = cpass();
+      |                 ^~~~~
+rdwri.c: At top level:
+rdwri.c:50:12: warning: 'max' defined but not used [-Wunused-function]
+   50 | static int max(int a, int b) {
+      |            ^~~
+CC  sig.c
+sig.c: In function 'issig':
+sig.c:97:13: warning: implicit declaration of function 'stop' [-Wimplicit-function-declaration]
+   97 |             stop();
+      |             ^~~~
+sig.c: At top level:
+sig.c:119:6: warning: conflicting types for 'stop'; have 'void(void)'
+  119 | void stop(void) {
+      |      ^~~~
+sig.c:97:13: note: previous implicit declaration of 'stop' with type 'void(void)'
+   97 |             stop();
+      |             ^~~~
+sig.c: In function 'stop':
+sig.c:131:49: warning: implicit declaration of function 'procxmt' [-Wimplicit-function-declaration]
+  131 |                 if ((cp->p_flag & STRC) == 0 || procxmt()) {
+      |                                                 ^~~~~~~
+sig.c: In function 'psig':
+sig.c:201:13: warning: implicit declaration of function 'core' [-Wimplicit-function-declaration]
+  201 |         if (core()) {
+      |             ^~~~
+sig.c: In function 'core':
+sig.c:220:14: warning: variable 's' set but not used [-Wunused-but-set-variable]
+  220 |     uint32_t s;
+      |              ^
+CC  sys.c
+sys.c: In function 'sysread':
+sys.c:65:5: warning: implicit declaration of function 'rdwr' [-Wimplicit-function-declaration]
+   65 |     rdwr(FREAD);
+      |     ^~~~
+sys.c: At top level:
+sys.c:80:6: warning: conflicting types for 'rdwr'; have 'void(int)'
+   80 | void rdwr(int mode) {
+      |      ^~~~
+sys.c:65:5: note: previous implicit declaration of 'rdwr' with type 'void(int)'
+   65 |     rdwr(FREAD);
+      |     ^~~~
+sys.c: In function 'rdwr':
+sys.c:101:13: warning: implicit declaration of function 'readp'; did you mean 'readi'? [-Wimplicit-function-declaration]
+  101 |             readp(fp);
+      |             ^~~~~
+      |             readi
+sys.c:103:13: warning: implicit declaration of function 'writep'; did you mean 'writei'? [-Wimplicit-function-declaration]
+  103 |             writep(fp);
+      |             ^~~~~~
+      |             writei
+sys.c: In function 'sysopen':
+sys.c:145:5: warning: implicit declaration of function 'open1'; did you mean 'openi'? [-Wimplicit-function-declaration]
+  145 |     open1(ip, u.u_arg[1], 0);
+      |     ^~~~~
+      |     openi
+sys.c: At top level:
+sys.c:175:6: warning: conflicting types for 'open1'; have 'void(struct inode *, int,  int)'
+  175 | void open1(struct inode *ip, int mode, int trf) {
+      |      ^~~~~
+sys.c:145:5: note: previous implicit declaration of 'open1' with type 'void(struct inode *, int,  int)'
+  145 |     open1(ip, u.u_arg[1], 0);
+      |     ^~~~~
+sys.c: In function 'stat':
+sys.c:484:5: warning: implicit declaration of function 'stat1'; did you mean 'stat'? [-Wimplicit-function-declaration]
+  484 |     stat1(ip);
+      |     ^~~~~
+      |     stat
+sys.c: At top level:
+sys.c:507:6: warning: conflicting types for 'stat1'; have 'void(struct inode *)'
+  507 | void stat1(struct inode *ip) {
+      |      ^~~~~
+sys.c:484:5: note: previous implicit declaration of 'stat1' with type 'void(struct inode *)'
+  484 |     stat1(ip);
+      |     ^~~~~
+sys.c: In function 'rexit':
+sys.c:1012:5: warning: implicit declaration of function 'exit' [-Wimplicit-function-declaration]
+ 1012 |     exit();
+      |     ^~~~
+sys.c:21:1: note: 'exit' is defined in header '<stdlib.h>'; did you forget to '#include <stdlib.h>'?
+   20 | #include "include/text.h"
+  +++ |+#include <stdlib.h>
+   21 | 
+sys.c: At top level:
+sys.c:1019:6: warning: conflicting types for 'exit'; have 'void(void)'
+ 1019 | void exit(void) {
+      |      ^~~~
+sys.c:1012:5: note: previous implicit declaration of 'exit' with type 'void(void)'
+ 1012 |     exit();
+      |     ^~~~
+sys.c: In function 'fork':
+sys.c:1068:27: warning: variable 'p1' set but not used [-Wunused-but-set-variable]
+ 1068 |     register struct proc *p1;
+      |                           ^~
+CC  tty.c
+CC  malloc.c
+malloc.c: In function 'mfree':
+malloc.c:61:23: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+   61 |     for (; bp->m_addr <= addr && bp->m_size != 0; bp++);
+      |                       ^~
+malloc.c:63:52: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+   63 |     if (bp > mp && (bp-1)->m_addr + (bp-1)->m_size == addr) {
+      |                                                    ^~
+malloc.c:65:25: warning: comparison of integer expressions of different signedness: 'uint32_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+   65 |         if (addr + size == bp->m_addr) {
+      |                         ^~
+malloc.c:74:25: warning: comparison of integer expressions of different signedness: 'uint32_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+   74 |         if (addr + size == bp->m_addr && bp->m_size) {
+      |                         ^~
+CC  clock.c
+CC  pipe.c
+pipe.c: In function 'readp':
+pipe.c:47:25: warning: comparison of integer expressions of different signedness: 'off_t' {aka 'int'} and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+   47 |     if (rp->f_offset[1] == ip->i_size1) {
+      |                         ^~
+pipe.c: In function 'writep':
+pipe.c:116:19: warning: comparison of integer expressions of different signedness: 'uint32_t' {aka 'unsigned int'} and 'off_t' {aka 'int'} [-Wsign-compare]
+  116 |     if (u.u_count > PIPSIZ - u.u_offset[1])
+      |                   ^
+CC  text.c
+CC  posix.c
+posix.c: In function 'sys_dup2':
+posix.c:207:9: warning: unused variable 'i' [-Wunused-variable]
+  207 |     int i;
+      |         ^
+posix.c: In function 'sys_access':
+posix.c:365:11: warning: variable 'fname' set but not used [-Wunused-but-set-variable]
+  365 |     char *fname;
+      |           ^~~~~
+posix.c: In function 'sys_mkdir':
+posix.c:425:11: warning: variable 'dirname' set but not used [-Wunused-but-set-variable]
+  425 |     char *dirname;
+      |           ^~~~~~~
+posix.c: In function 'sys_rmdir':
+posix.c:458:12: warning: implicit declaration of function 'unlink' [-Wimplicit-function-declaration]
+  458 |     return unlink();
+      |            ^~~~~~
+posix.c: In function 'sys_getcwd':
+posix.c:513:9: warning: implicit declaration of function 'readi' [-Wimplicit-function-declaration]
+  513 |         readi(ip);  /* Read from parent inode */
+      |         ^~~~~
+posix.c:547:25: warning: 'i' may be used uninitialized [-Wmaybe-uninitialized]
+  547 |     u.u_rval = (int)buf - i;
+      |                ~~~~~~~~~^~~
+posix.c:471:9: note: 'i' was declared here
+  471 |     int i, j;
+      |         ^
+posix.c: In function 'sys_exit':
+posix.c:635:9: warning: 'parent' may be used uninitialized [-Wmaybe-uninitialized]
+  635 |         psignal(parent, 17);
+      |         ^~~~~~~~~~~~~~~~~~~
+posix.c:615:18: note: 'parent' was declared here
+  615 |     struct proc *parent, *p;
+      |                  ^~~~~~
+CC  dirent.c
+dirent.c: In function 'sys_opendir':
+dirent.c:36:11: warning: variable 'dirname' set but not used [-Wunused-but-set-variable]
+   36 |     char *dirname;
+      |           ^~~~~~~
+CC  posix_sig.c
+posix_sig.c: In function 'sys_sigprocmask':
+posix_sig.c:143:18: warning: unused variable 'p' [-Wunused-variable]
+  143 |     struct proc *p = u.u_procp;
+      |                  ^
+CC  termios.c
+termios.c: In function 'sys_tcsetattr':
+termios.c:218:21: warning: variable 'termios_p' set but not used [-Wunused-but-set-variable]
+  218 |     struct termios *termios_p;
+      |                     ^~~~~~~~~
+CC  select_poll.c
+make[1]: Entering directory '/workspaces/unix-v6/userspace'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/workspaces/unix-v6/userspace'
+GEN drivers/block/ramdisk_files.h
+CC  drivers/block/ramdisk.c
+CC  drivers/block/ide.c
+CC  drivers/char/console.c
+CC  drivers/char/netloop.c
+drivers/char/netloop.c:128:16: warning: initialization of 'int (*)(dev_t,  void *)' {aka 'int (*)(short unsigned int,  void *)'} from incompatible pointer type 'int (*)(void)' [-Wincompatible-pointer-types]
+  128 |     .d_sgtty = nodev,
+      |                ^~~~~
+drivers/char/netloop.c:128:16: note: (near initialization for 'netloop_cdevsw.d_sgtty')
+CC  ../bin/builtin/ls.c
+CC  ../bin/builtin/cd.c
+CC  ../bin/builtin/pwd.c
+../bin/builtin/pwd.c: In function 'find_name_in_dir':
+../bin/builtin/pwd.c:43:26: warning: comparison of integer expressions of different signedness: 'off_t' {aka 'int'} and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+   43 |     while (u.u_offset[1] < dir_size) {
+      |                          ^
+../bin/builtin/pwd.c: In function 'get_parent_ino':
+../bin/builtin/pwd.c:86:26: warning: comparison of integer expressions of different signedness: 'off_t' {aka 'int'} and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+   86 |     while (u.u_offset[1] < dir_size) {
+      |                          ^
+CC  ../bin/builtin/echo.c
+CC  ../bin/builtin/ps.c
+CC  ../bin/builtin/uname.c
+CC  ../bin/builtin/cat.c
+../bin/builtin/cat.c: In function 'builtin_cat':
+../bin/builtin/cat.c:69:26: warning: comparison of integer expressions of different signedness: 'off_t' {aka 'int'} and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+   69 |     while (u.u_offset[1] < file_size) {
+      |                          ^
+CC  ../bin/builtin/clear.c
+LD  kernel.elf
+Kernel built: kernel.elf

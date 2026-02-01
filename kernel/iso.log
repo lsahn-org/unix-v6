@@ -1,0 +1,10 @@
+[1;33mChecking for i686-elf-gcc...[0m
+[0;32m✓ i686-elf-gcc detected in PATH (i686-elf-gcc (GCC) 12.2.0)[0m
+make[1]: Entering directory '/workspaces/unix-v6/userspace'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/workspaces/unix-v6/userspace'
+GEN drivers/block/ramdisk_files.h
+CC  drivers/block/ramdisk.c
+LD  kernel.elf
+Kernel built: kernel.elf
+ISO created: unix_v6.iso

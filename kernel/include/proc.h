@@ -32,10 +32,13 @@ struct proc {
     struct tty  *p_ttyp;        /* Controlling tty (pointer) */
     pid_t       p_pid;          /* Unique process ID */
     pid_t       p_ppid;         /* Process ID of parent */
+    pid_t       p_pgrp;         /* Process group ID (POSIX) */
     uint32_t    p_addr;         /* Address of swappable image */
     uint32_t    p_size;         /* Size of swappable image (in 64-byte units) */
     uint32_t    p_wchan;        /* Event process is awaiting */
     struct text *p_textp;       /* Pointer to text structure */
+    int         p_exit;         /* Exit status (for zombies) */
+    unsigned int p_alarm;       /* Alarm timer in seconds (POSIX) */
 
     /* x86 additions for context switch */
     uint32_t    p_esp;          /* Saved stack pointer */

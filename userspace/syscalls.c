@@ -16,6 +16,21 @@
 #define SYS_SETGID  46
 #define SYS_GETGID  47
 
+/* POSIX syscall numbers */
+#define SYS_WAITPID 64
+#define SYS_GETPPID 65
+#define SYS_GETPGRP 66
+#define SYS_SETPGID 67
+#define SYS_SETSID  68
+#define SYS_GETEUID 69
+#define SYS_GETEGID 70
+#define SYS_DUP2    71
+#define SYS_MKDIR   75
+#define SYS_RMDIR   76
+#define SYS_GETCWD  77
+#define SYS_ALARM   78
+#define SYS_PAUSE   79
+
 int errno;
 
 static long syscall0(long num) {
@@ -143,4 +158,82 @@ int setuid(int uid) {
 
 int setgid(int gid) {
     return (int)syscall1(SYS_SETGID, gid);
+}
+
+/* POSIX syscall wrappers */
+
+int waitpid(int pid, int *status, int options) {
+    long ret;
+    long st;
+    unsigned char err;
+    asm volatile ("int $0x80; setc %2"
+                  : "=a" (ret), "=c" (st), "=q" (err)
+                  : "0" (SYS_WAITPID), "b" (pid), "d" (options)
+                  : "cc", "memory");
+    if (err) {
+        errno = (int)ret;
+        return -1;
+    }
+    if (status) {
+        *status = (int)st;
+    }
+    return (int)ret;
+}
+
+int getppid(void) {
+    return (int)syscall0(SYS_GETPPID);
+}
+
+int getpgrp(void) {
+    return (int)syscall0(SYS_GETPGRP);
+}
+
+int setpgid(int pid, int pgid) {
+    return (int)syscall2(SYS_SETPGID, pid, pgid);
+}
+
+int setsid(void) {
+    return (int)syscall0(SYS_SETSID);
+}
+
+int geteuid(void) {
+    return (int)syscall0(SYS_GETEUID);
+}
+
+int getegid(void) {
+    return (int)syscall0(SYS_GETEGID);
+}
+
+int dup2(int oldfd, int newfd) {
+    return (int)syscall2(SYS_DUP2, oldfd, newfd);
+}
+
+int mkdir(const char *pathname, int mode) {
+    return (int)syscall2(SYS_MKDIR, (long)pathname, mode);
+}
+
+int rmdir(const char *pathname) {
+    return (int)syscall1(SYS_RMDIR, (long)pathname);
+}
+
+char *getcwd(char *buf, int size) {
+    long ret;
+    unsigned char err;
+    asm volatile ("int $0x80; setc %1"
+                  : "=a" (ret), "=q" (err)
+                  : "0" (SYS_GETCWD), "b" (buf), "c" (size)
+                  : "cc", "memory");
+    if (err) {
+        errno = (int)ret;
+        return 0;
+    }
+    return (char *)ret;
+}
+
+unsigned int alarm(unsigned int seconds) {
+    return (unsigned int)syscall1(SYS_ALARM, seconds);
+}
+
+int pause(void) {
+    return (int)syscall0(SYS_PAUSE);
 }

@@ -24,10 +24,11 @@ extern void psig(void);
 /*
  * System call table entry
  * From original V6 ken/sysent.c
+ * MUST match the definition in sysent.c exactly
  */
 struct sysent {
-    int     count;          /* Argument count */
-    int     (*call)(void);  /* Handler function */
+    int8_t  sy_narg;            /* Number of arguments */
+    int     (*sy_call)(void);   /* Handler function */
 };
 
 /* System call table - defined in sysent.c */
@@ -303,7 +304,7 @@ void trap(uint32_t *frame) {
         
         /* Call the system call handler */
         /* printf("trap: calling syscall handler, arg0=%x arg1=%x\n", u.u_arg[0], u.u_arg[1]); */
-        trap1(callp->call);
+        trap1(callp->sy_call);
         /* printf("trap: syscall returned\n"); */
         
         /* Handle errors */

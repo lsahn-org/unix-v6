@@ -60,13 +60,18 @@ int main(int argc, char **argv) {
             exit(0);
         }
 
-        if (args[0][0] == 'h' && args[0][1] == 'e' && args[0][2] == 'l' && args[0][3] == 'p' && args[0][4] == '\0') {
+        if ((args[0][0] == 'h' && args[0][1] == 'e' && args[0][2] == 'l' && args[0][3] == 'p' && args[0][4] == '\0') ||
+            (args[0][0] == '?' && args[0][1] == '\0')) {
             write(1, "Available commands:\n", 20);
             write(1, "  cd <dir>   - Change directory\n", 32);
             write(1, "  ls         - List files\n", 26);
             write(1, "  cat <file> - Display file content\n", 36);
             write(1, "  echo <msg> - Print message\n", 29);
             write(1, "  pwd        - Print working directory\n", 39);
+            write(1, "  clear      - Clear screen\n", 29);
+            write(1, "  ps         - Show process ID\n", 31);
+            write(1, "  uname      - System information\n", 34);
+            write(1, "  netdemo    - NetKit demo\n", 27);
             write(1, "  exit       - Exit shell\n", 26);
             write(1, "  help       - Show this message\n", 33);
             write(1, "$ ", 2);

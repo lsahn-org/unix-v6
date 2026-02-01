@@ -32,7 +32,7 @@ extern void signal(void *tp, int sig);
 /* Character list block structure */
 struct cblock {
     struct cblock *c_next;
-    char info[6];
+    char info[4];
 };
 
 /* Character list free pool */
@@ -197,6 +197,77 @@ int putc(int c, struct clist *p) {
     
     splx(s);
     return 0;
+    p->c_cc++;
+    
+    splx(s);
+    return 0;
+}
+
+/*
+ * unputc - Remove character from end of clist
+ */
+int unputc(struct clist *p) {
+    struct cblock *bp;
+    struct cblock *prev;
+    int c;
+    int s;
+    
+    extern int spl5(void);
+    extern void splx(int);
+    
+    s = spl5();
+    
+    if (p->c_cc <= 0) {
+        splx(s);
+        return -1;
+    }
+    
+    p->c_cc--;
+    p->c_cl--;
+    
+    /* Check if we moved back across block boundary */
+    if (((int)p->c_cl & 7) < 4) {
+        /* We are at start of current block (or below). 
+         * The active char is in the previous block.
+         * The current block (where c_cl was) is now empty.
+         */
+        
+        /* Current block to be freed */
+        bp = (struct cblock *)((int)p->c_cl & ~7);
+        
+        /* Find predecessor */
+        /* If list becomes empty */
+        if (p->c_cc == 0) {
+            p->c_cl = NULL;
+            p->c_cf = NULL;
+        } else {
+            /* Scan from head */
+            prev = (struct cblock *)((int)p->c_cf & ~7);
+            while (prev->c_next != bp) {
+                prev = prev->c_next;
+            }
+            /* Found prev. Its tail is at +8 (end of info) */
+            p->c_cl = (caddr_t)((int)prev + 8);
+            /* Reset next pointer of prev to NULL since we remove bp */
+            /* Actually standard clist usually keeps next ptr? 
+               But putc expects to link new block.
+               We can set prev->c_next = NULL?
+               Wait, unputc typically leaves the list valid.
+            */
+            prev->c_next = NULL;
+            /* Move cl back one more to get the char */
+            p->c_cl--;
+        }
+        
+        /* Free the empty block */
+        bp->c_next = cfreelist;
+        cfreelist = bp;
+    }
+    
+    c = *(char *)p->c_cl & 0xff;
+    
+    splx(s);
+    return c;
 }
 
 /*
@@ -287,7 +358,8 @@ loop:
         if (c == tp->t_erase) {
             /* Erase */
             if (tp->t_canq.c_cc > 0) {
-                getc(&tp->t_canq);  /* Remove from end - simplified */
+                extern int unputc(struct clist *p);
+                unputc(&tp->t_canq);
             }
             goto loop;
         }
@@ -295,7 +367,8 @@ loop:
         if (c == tp->t_kill) {
             /* Kill line */
             while (tp->t_canq.c_cc > 0) {
-                getc(&tp->t_canq);
+                extern int unputc(struct clist *p);
+                unputc(&tp->t_canq);
             }
             goto loop;
         }

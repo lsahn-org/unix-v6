@@ -23,7 +23,7 @@ extern void printf(const char *fmt, ...);
 extern void panic(const char *msg);
 extern void vga_putchar(char c);
 extern void serial_putchar(char c);
-extern void vga_clear(void);
+extern void builtin_clear(void);
 extern int kbd_getc(void);
 extern void idle(void);
 
@@ -67,9 +67,9 @@ static void builtin_help(void) {
     printf("  System:\n");
     printf("    ps          - List processes\n");
     printf("    uname       - System information\n");
-    printf("    clear       - Clear screen\n");
     printf("\n");
-    printf("  Other:\n");
+    printf("  Shell utilities:\n");
+    printf("    clear       - Clear the console\n");
     printf("    echo <text> - Echo text\n");
     printf("    help        - This help message\n");
     printf("    panic       - Trigger kernel panic (debug)\n");
@@ -103,7 +103,7 @@ static void handle_command(char *cmd) {
         builtin_help();
     }
     else if (strcmp(cmd, "clear") == 0) {
-        vga_clear();
+        builtin_clear();
     }
     else if (strcmp(cmd, "panic") == 0) {
         panic("User requested panic");

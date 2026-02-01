@@ -7,6 +7,12 @@
 0000755 /bin/pwd build/userspace/pwd.bin
 0000755 /bin/hello build/userspace/hello.bin
 0000755 /bin/netdemo build/userspace/netdemo.bin
+0000755 /bin/clear build/userspace/clear.bin
+0000755 /bin/ps build/userspace/ps.bin
+0000755 /bin/uname build/userspace/uname.bin
+0000755 /bin/help build/userspace/help.bin
+0000755 /bin/panic build/userspace/panic.bin
+0000755 /bin/posix_test build/userspace/posix_test.bin
 0000644 /etc/motd etc/motd
 0000644 /etc/passwd etc/passwd
 0000644 /etc/group etc/group

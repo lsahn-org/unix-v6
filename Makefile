@@ -12,7 +12,7 @@ TOOLCHAIN_PATH  := /opt/cross/bin
 
 export PATH := $(TOOLCHAIN_PATH):$(PATH)
 
-.PHONY: all userspace ramdisk kernel iso run clean help toolchain
+.PHONY: all userspace ramdisk kernel iso uefi-iso run run-uefi clean help toolchain
 
 all: toolchain userspace ramdisk kernel
 
@@ -23,6 +23,8 @@ help:
 	@echo "  make            - Build userspace + kernel"
 	@echo "  make iso        - Create bootable ISO"
 	@echo "  make run        - Run in QEMU (serial)"
+	@echo "  make uefi-iso   - Create UEFI (IA32) ISO"
+	@echo "  make run-uefi   - Run in QEMU (UEFI IA32)"
 	@echo "  make clean      - Clean build artifacts"
 	@echo "  make toolchain  - Check/install cross toolchain"
 	@echo ""
@@ -39,8 +41,14 @@ kernel: toolchain ramdisk
 iso: kernel
 	@$(MAKE) -C $(KERNEL_DIR) iso
 
+uefi-iso: kernel
+	@$(MAKE) -C $(KERNEL_DIR) uefi-iso
+
 run: iso
 	@$(MAKE) -C $(KERNEL_DIR) run
+
+run-uefi: uefi-iso
+	@$(MAKE) -C $(KERNEL_DIR) run-uefi
 
 clean:
 	@$(MAKE) -C $(KERNEL_DIR) clean

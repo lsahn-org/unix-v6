@@ -201,7 +201,8 @@ static void rd_mkfs(void) {
     const int ino_dev = 4;
     const int ino_usr = 5;
     const int ino_console = 6;
-    int next_ino = 7;
+    const int ino_netloop = 7;
+    int next_ino = 8;
 
     for (i = 0; rd_files[i].path; i++) {
         file_count++;
@@ -312,6 +313,17 @@ static void rd_mkfs(void) {
     dev_dir[dev_cnt].d_name[7] = 0;
     dev_cnt++;
 
+    dev_dir[dev_cnt].d_ino = ino_netloop;
+    dev_dir[dev_cnt].d_name[0] = 'n';
+    dev_dir[dev_cnt].d_name[1] = 'e';
+    dev_dir[dev_cnt].d_name[2] = 't';
+    dev_dir[dev_cnt].d_name[3] = 'l';
+    dev_dir[dev_cnt].d_name[4] = 'o';
+    dev_dir[dev_cnt].d_name[5] = 'o';
+    dev_dir[dev_cnt].d_name[6] = 'p';
+    dev_dir[dev_cnt].d_name[7] = 0;
+    dev_cnt++;
+
     usr_dir[usr_cnt].d_ino = ino_usr;
     usr_dir[usr_cnt].d_name[0] = '.';
     usr_dir[usr_cnt].d_name[1] = 0;
@@ -350,6 +362,15 @@ static void rd_mkfs(void) {
     dip[ino_console - 1].i_mode = IALLOC | IFCHR | 0666;
     dip[ino_console - 1].i_nlink = 1;
     dip[ino_console - 1].i_addr[0] = 0;
+
+    dip[ino_netloop - 1].i_mode = IALLOC | IFCHR | 0666;
+    dip[ino_netloop - 1].i_nlink = 1;
+    dip[ino_netloop - 1].i_size0 = 0;
+    dip[ino_netloop - 1].i_size1 = 0;
+    dip[ino_netloop - 1].i_addr[0] = makedev(1, 0);
+    for (int i = 1; i < 8; i++) {
+        dip[ino_netloop - 1].i_addr[i] = 0;
+    }
 
     dip[ino_root - 1].i_addr[0] = data_block++;
     dip[ino_etc - 1].i_addr[0] = data_block++;

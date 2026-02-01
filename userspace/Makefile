@@ -15,9 +15,9 @@ BUILD_DIR     = ../build/userspace
 COMMON_OBJS   = $(BUILD_DIR)/start.o $(BUILD_DIR)/syscalls.o
 
 # Programs
-PROGS         = init sh ls cat echo pwd hello netdemo
+PROGS         = init sh ls cat echo pwd hello netdemo clear ps uname help panic posix_test
 
-BIN_SRCS      = $(addprefix bin/,ls.c cat.c echo.c pwd.c hello.c netdemo.c)
+BIN_SRCS      = $(addprefix bin/,ls.c cat.c echo.c pwd.c hello.c netdemo.c clear.c ps.c uname.c help.c panic.c posix_test.c)
 
 OBJS          = $(COMMON_OBJS) \
                 $(BUILD_DIR)/init.o \
@@ -27,7 +27,13 @@ OBJS          = $(COMMON_OBJS) \
                 $(BUILD_DIR)/echo.o \
                 $(BUILD_DIR)/pwd.o \
                 $(BUILD_DIR)/hello.o \
-                $(BUILD_DIR)/netdemo.o
+                $(BUILD_DIR)/netdemo.o \
+                $(BUILD_DIR)/clear.o \
+                $(BUILD_DIR)/ps.o \
+                $(BUILD_DIR)/uname.o \
+                $(BUILD_DIR)/help.o \
+                $(BUILD_DIR)/panic.o \
+                $(BUILD_DIR)/posix_test.o
 
 .PHONY: all clean
 
@@ -73,6 +79,30 @@ $(BUILD_DIR)/hello.o: bin/hello.c syscalls.h | $(BUILD_DIR)
 	@$(CC) $(CFLAGS) -c -o $@ $<
 
 $(BUILD_DIR)/netdemo.o: bin/netdemo.c syscalls.h | $(BUILD_DIR)
+	@echo "CC  $<"
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BUILD_DIR)/clear.o: bin/clear.c syscalls.h | $(BUILD_DIR)
+	@echo "CC  $<"
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BUILD_DIR)/ps.o: bin/ps.c syscalls.h | $(BUILD_DIR)
+	@echo "CC  $<"
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BUILD_DIR)/uname.o: bin/uname.c syscalls.h | $(BUILD_DIR)
+	@echo "CC  $<"
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BUILD_DIR)/help.o: bin/help.c syscalls.h | $(BUILD_DIR)
+	@echo "CC  $<"
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BUILD_DIR)/panic.o: bin/panic.c syscalls.h | $(BUILD_DIR)
+	@echo "CC  $<"
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BUILD_DIR)/posix_test.o: bin/posix_test.c syscalls.h | $(BUILD_DIR)
 	@echo "CC  $<"
 	@$(CC) $(CFLAGS) -c -o $@ $<
 

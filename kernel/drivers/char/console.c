@@ -12,14 +12,15 @@
 #include "include/tty.h"
 #include "include/systm.h"
 
+#define KBD_BUF_SIZE 128
+#define CON_LINE_BUFSIZE 256
+
 /* Defined in main.c */
 extern void vga_putchar(char c);
 extern void serial_putchar(char c);
 extern int subyte(caddr_t addr, int val);
 extern uint8_t inb(uint16_t port);
 
-/* Use a simple circular buffer for input */
-#define KBD_BUF_SIZE 128
 static char kbd_buffer[KBD_BUF_SIZE];
 static int kbd_read_ptr = 0;
 static int kbd_write_ptr = 0;
@@ -71,8 +72,22 @@ int conclose(dev_t dev, int flag) {
  */
 int conread(dev_t dev) {
     (void)dev;
-    
-    while (u.u_count > 0) {
+
+    char line[CON_LINE_BUFSIZE];
+    int len = 0;
+    int user_limit = u.u_count;
+    if (user_limit <= 0) {
+        return 0;
+    }
+    int max_chars = user_limit - 1;
+    if (max_chars < 0) {
+        max_chars = 0;
+    }
+    if (max_chars > CON_LINE_BUFSIZE - 2) {
+        max_chars = CON_LINE_BUFSIZE - 2;
+    }
+
+    while (1) {
         int c;
         while ((c = kbd_getc()) < 0) {
             /* Poll serial for input to avoid IRQ dependency */
@@ -87,21 +102,46 @@ int conread(dev_t dev) {
             c = '\n';
         }
 
-        /* Echo typed characters for simple user shell interaction */
+        if (c == '\b' || c == 0x7F) {
+            if (len > 0) {
+                len--;
+                vga_putchar('\b');
+                vga_putchar(' ');
+                vga_putchar('\b');
+                serial_putchar('\b');
+                serial_putchar(' ');
+                serial_putchar('\b');
+            }
+            continue;
+        }
+
+        if (c == '\n') {
+            line[len++] = '\n';
+            vga_putchar('\n');
+            serial_putchar('\n');
+            break;
+        }
+
+        if (len >= max_chars) {
+            continue;
+        }
+
+        line[len++] = c;
         vga_putchar(c);
         serial_putchar(c);
-        
-        if (subyte(u.u_base, c) < 0) {
+    }
+
+    caddr_t user_base = u.u_base;
+    int to_copy = len < user_limit ? len : user_limit;
+    for (int i = 0; i < to_copy; i++) {
+        if (subyte(user_base + i, line[i]) < 0) {
             u.u_error = EFAULT;
             return -1;
         }
-        u.u_base++;
-        u.u_count--;
-        
-        if (c == '\n') {
-            break;
-        }
     }
+    u.u_base += to_copy;
+    u.u_count -= to_copy;
+    
     return 0;
 }
 

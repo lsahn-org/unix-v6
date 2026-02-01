@@ -57,6 +57,54 @@ int setgid(void);
 int getgid(void);
 int ssig(void);
 
+/* POSIX extensions */
+int sys_waitpid(void);
+int sys_getppid(void);
+int sys_getpgrp(void);
+int sys_setpgid(void);
+int sys_setsid(void);
+int sys_geteuid(void);
+int sys_getegid(void);
+int sys_dup2(void);
+int sys_fcntl(void);
+int sys_access(void);
+int sys_umask(void);
+int sys_mkdir(void);
+int sys_rmdir(void);
+int sys_getcwd(void);
+int sys_pause(void);
+int sys_alarm(void);
+int sys_sleep(void);
+int sys_exit(void);
+int sys_symlink(void);
+int sys_readlink(void);
+int sys_rename(void);
+int sys_opendir(void);
+int sys_readdir(void);
+int sys_closedir(void);
+int sys_rewinddir(void);
+int sys_sigemptyset(void);
+int sys_sigfillset(void);
+int sys_sigaddset(void);
+int sys_sigdelset(void);
+int sys_sigismember(void);
+int sys_sigaction(void);
+int sys_sigprocmask(void);
+int sys_sigpending(void);
+int sys_sigsuspend(void);
+int sys_raise(void);
+int sys_tcgetattr(void);
+int sys_tcsetattr(void);
+int sys_tcflush(void);
+int sys_tcflow(void);
+int sys_tcsendbreak(void);
+int sys_cfgetispeed(void);
+int sys_cfgetospeed(void);
+int sys_cfsetispeed(void);
+int sys_cfsetospeed(void);
+int sys_select(void);
+int sys_poll(void);
+
 /*
  * System call entry table
  * Each entry contains: { nargs, handler_function }
@@ -133,6 +181,53 @@ struct sysent sysent[] = {
     { 0, nosys },           /* 61 = x */
     { 0, nosys },           /* 62 = x */
     { 0, nosys },           /* 63 = x */
+    /* POSIX extensions start here */
+    { 3, sys_waitpid },     /* 64 = waitpid */
+    { 0, sys_getppid },     /* 65 = getppid */
+    { 0, sys_getpgrp },     /* 66 = getpgrp */
+    { 2, sys_setpgid },     /* 67 = setpgid */
+    { 0, sys_setsid },      /* 68 = setsid */
+    { 0, sys_geteuid },     /* 69 = geteuid */
+    { 0, sys_getegid },     /* 70 = getegid */
+    { 2, sys_dup2 },        /* 71 = dup2 */
+    { 3, sys_fcntl },       /* 72 = fcntl */
+    { 2, sys_access },      /* 73 = access */
+    { 1, sys_umask },       /* 74 = umask */
+    { 2, sys_mkdir },       /* 75 = mkdir */
+    { 1, sys_rmdir },       /* 76 = rmdir */
+    { 2, sys_getcwd },      /* 77 = getcwd */
+    { 0, sys_pause },       /* 78 = pause */
+    { 1, sys_alarm },       /* 79 = alarm */
+    { 1, sys_sleep },       /* 80 = sleep */
+    { 1, sys_exit },        /* 81 = _exit */
+    { 2, sys_symlink },     /* 82 = symlink */
+    { 2, sys_readlink },    /* 83 = readlink */
+    { 2, sys_rename },      /* 84 = rename */
+    { 1, sys_opendir },     /* 85 = opendir */
+    { 1, sys_readdir },     /* 86 = readdir */
+    { 1, sys_closedir },    /* 87 = closedir */
+    { 1, sys_rewinddir },   /* 88 = rewinddir */
+    { 1, sys_sigemptyset }, /* 89 = sigemptyset */
+    { 1, sys_sigfillset },  /* 90 = sigfillset */
+    { 2, sys_sigaddset },   /* 91 = sigaddset */
+    { 2, sys_sigdelset },   /* 92 = sigdelset */
+    { 2, sys_sigismember }, /* 93 = sigismember */
+    { 3, sys_sigaction },   /* 94 = sigaction */
+    { 3, sys_sigprocmask }, /* 95 = sigprocmask */
+    { 1, sys_sigpending },  /* 96 = sigpending */
+    { 1, sys_sigsuspend },  /* 97 = sigsuspend */
+    { 1, sys_raise },       /* 98 = raise */
+    { 2, sys_tcgetattr },   /* 99 = tcgetattr */
+    { 3, sys_tcsetattr },   /* 100 = tcsetattr */
+    { 2, sys_tcflush },     /* 101 = tcflush */
+    { 2, sys_tcflow },      /* 102 = tcflow */
+    { 2, sys_tcsendbreak }, /* 103 = tcsendbreak */
+    { 1, sys_cfgetispeed }, /* 104 = cfgetispeed */
+    { 1, sys_cfgetospeed }, /* 105 = cfgetospeed */
+    { 2, sys_cfsetispeed }, /* 106 = cfsetispeed */
+    { 2, sys_cfsetospeed }, /* 107 = cfsetospeed */
+    { 5, sys_select },      /* 108 = select */
+    { 3, sys_poll },        /* 109 = poll */
 };
 
 /* Number of system calls */

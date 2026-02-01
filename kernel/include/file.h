@@ -29,6 +29,20 @@ struct file {
 #define FWRITE      02          /* File open for writing */
 #define FPIPE       04          /* File is a pipe */
 
+/* File locking structure (for fcntl) */
+struct flock {
+    short l_type;       /* Lock type: F_RDLCK, F_WRLCK, F_UNLCK */
+    short l_whence;     /* SEEK_SET, SEEK_CUR, SEEK_END */
+    off_t l_start;      /* Starting offset */
+    off_t l_len;        /* Length of region (0 = EOF) */
+    pid_t l_pid;        /* PID of process holding lock (F_GETLK) */
+};
+
+/* Lock types */
+#define F_RDLCK     0           /* Read lock */
+#define F_WRLCK     1           /* Write lock */
+#define F_UNLCK     2           /* Unlock */
+
 /* Global file table */
 extern struct file file[NFILE];
 

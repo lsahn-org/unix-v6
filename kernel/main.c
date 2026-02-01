@@ -195,6 +195,14 @@ void vga_putchar(char c) {
         vga_col = 0;
     } else if (c == '\t') {
         vga_col = (vga_col + 8) & ~7;
+    } else if (c == '\b') {
+        if (vga_col > 0) {
+            vga_col--;
+        } else if (vga_row > 0) {
+            vga_row--;
+            vga_col = VGA_WIDTH - 1;
+        }
+        return;
     } else {
         VGA_BUFFER[vga_row * VGA_WIDTH + vga_col] = VGA_WHITE | (uint8_t)c;
         vga_col++;
@@ -660,8 +668,10 @@ void kmain(void) {
     
     /* Register console driver (Major 0) */
     extern struct cdevsw con_cdevsw;
+    extern struct cdevsw netloop_cdevsw;
     cdevsw[0] = con_cdevsw;
-    nchrdev = 1;
+    cdevsw[1] = netloop_cdevsw;
+    nchrdev = 2;
 
     /* Initialize inode and file system */
     iinit();

@@ -7,19 +7,78 @@ kernel/isodir/
 *.bin
 *.iso
 *.o
+*.so
+*.a
 
 # Generated headers
 kernel/drivers/block/ramdisk_files.h
 
-# OS metadata
+# Object files and dependencies
+*.d
+*.lst
+*.map
+
+# QEMU artifacts
+*.qcow2
+*.img
+*.vdi
+
+# IDE and editor files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*~
+*.swo
 .DS_Store
 Thumbs.db
 
-# Temporary files
+# Temporary and build files
 tmp/
-*.swp
-*~
+*.tmp
 a.out
 symbols.txt
 kernel/symbols.txt
+core
+core.*
+*.core
+
+# Backup files
+*.bak
+*.backup
+*#
+
+# Debug and temporary markdown files (created during development)
+CRITICAL_BUG_FIX*.md
+PROPER_FIX_APPLIED.md
+COMPILATION_ERRORS_FIXED.md
+BUG_FIX_*.md
+FINAL_BUG_ANALYSIS.md
+ACTION_REQUIRED.md
+BUILD_AND_TEST.md
+PHASE_1_5_ACTION_PLAN.md
+PHASE_2_COMPLETE.md
+PHASE_3_ROADMAP.md
+FILE_LOCATION_REFERENCE.md
+QUICK_FIX_REFERENCE.md
+SESSION_SUMMARY.md
+STATUS_DASHBOARD.md
+SYSTEM_COMPLETE_VERIFICATION.md
+INCOMPLETE_SUMMARY.md
+POSIX_STATUS_OVERVIEW.md
+READY_TO_BUILD.md
+
+# Temporary build and rebuild scripts
+rebuild*.sh
+check_size.c
+.#*
+
+# Compiler outputs
+*.out
+*.exp
+*.lib
+
+# Cross-compiler related
+/opt/cross/
 
